@@ -1,0 +1,239 @@
+:root {
+  color-scheme: dark;
+  --bg: #020814;
+  --gold: #f0d28a;
+  --gold-dim: rgba(240, 210, 138, 0.55);
+  --ice: #9ec9ff;
+  --panel: rgba(6, 16, 36, 0.45);
+  --line: rgba(240, 210, 138, 0.28);
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--gold);
+}
+
+#canvas-root {
+  position: absolute;
+  inset: 0;
+}
+
+#canvas-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 28px 32px;
+}
+
+.top-left h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 24px rgba(240, 210, 138, 0.35);
+}
+
+.subtitle {
+  margin: 4px 0 10px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--ice);
+  opacity: 0.8;
+}
+
+.countdown {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.08em;
+}
+
+.modes {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.modes button,
+.bgm-btn {
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--gold);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  padding: 10px 16px;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.modes button:hover,
+.bgm-btn:hover {
+  border-color: var(--gold);
+}
+
+.modes button.active,
+.bgm-btn.on {
+  background: rgba(240, 210, 138, 0.18);
+  border-color: var(--gold);
+  color: #fff4d4;
+}
+
+.bottom-left {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 280px;
+}
+
+.cam-wrap {
+  width: 232px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cam-view {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.cam-view > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#cam {
+  background: #000;
+  opacity: 0.9;
+}
+
+.cam-label {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  padding: 6px 8px;
+  color: var(--ice);
+  background: rgba(2, 8, 20, 0.75);
+}
+
+.hints {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.65rem;
+  line-height: 1.45;
+  color: rgba(190, 210, 240, 0.55);
+}
+
+.bottom-right {
+  position: absolute;
+  right: 32px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.thumbs {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.thumbs button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line);
+  background-color: #122038;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: transform 0.2s, opacity 0.2s, border-color 0.2s;
+}
+
+.thumbs button:hover,
+.thumbs button.active {
+  opacity: 1;
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+@media (max-width: 780px) {
+  .modes {
+    top: auto;
+    bottom: 216px;
+  }
+
+  .bottom-left {
+    bottom: 72px;
+    left: 12px;
+  }
+
+  .cam-wrap {
+    width: 150px;
+  }
+
+  .bottom-right {
+    right: 12px;
+    bottom: 12px;
+    max-width: calc(100% - 24px);
+  }
+
+  .thumbs {
+    order: 1;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .thumbs button {
+    flex-shrink: 0;
+  }
+
+  .hints {
+    display: none;
+  }
+
+  .thumbs button {
+    width: 40px;
+    height: 40px;
+  }
+}

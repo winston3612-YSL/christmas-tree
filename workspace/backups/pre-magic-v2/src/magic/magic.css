@@ -1,0 +1,36 @@
+#magic-btn{color:#ffe3a8;border-radius:24px;gap:5px;font-size:19px}
+#magic-btn span{font-size:12px}
+dialog.spells{width:min(380px,94vw);padding:24px;text-align:center}
+.spells p{font-size:12px;margin:9px 0 16px}
+.spells>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spells [data-spell]{flex-direction:column;height:106px;gap:3px;padding:6px;font-size:15px;letter-spacing:.08em}
+.spells b{font:27px Georgia;color:#ffde9a}
+.spells small{font-size:11px;color:#c3dcff;letter-spacing:0}
+.spells .back{margin:auto}
+.casting .hud{visibility:hidden}
+#magic-stage{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:auto;text-align:center}
+#magic-stage [hidden]{display:none}
+.lights{position:absolute;inset:0;width:100%;height:100%}
+.dismiss{position:absolute;right:18px;top:18px;z-index:3;border-radius:50%;width:40px;font-size:23px}
+.caption{position:absolute;bottom:7%;left:0;width:100%;font:clamp(16px,2.7vh,26px) Georgia,"Songti SC",serif;letter-spacing:.16em;color:#fff5ce;text-shadow:0 0 10px #000,0 0 24px #ffae51}
+.blessing,.moment,.parcel{position:absolute;top:50%;left:50%;translate:-50% -50%;animation:arrive .6s both}
+.blessing{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.blessing canvas{grid-column:1/-1;width:min(82vw,55vh,410px);box-shadow:0 0 55px #ffda8155;border-radius:8px}
+.blessing a{display:grid;place-items:center;border-radius:14px;background:#ffe2aa;color:#332215;text-decoration:none;font-size:13px}
+.moment{padding:12px 12px 0;background:#fffaed;box-shadow:0 14px 60px #0007;rotate:-4deg}
+.moment canvas{width:min(74vw,54vh,480px)}
+.moment strong{position:absolute;left:50%;top:45%;translate:-50% -50%;font:90px Georgia;text-shadow:0 3px 18px #000}
+.moment em{display:block;color:#6d3a28;font:italic 22px/2.5 Georgia}
+.moment.printed{animation:print 1.55s both}
+.parcel{width:148px;height:128px;border:0;background:linear-gradient(115deg,#ff4852,#960e2c);box-shadow:0 0 72px #ffbd43;animation:arrive .6s both,float 2s infinite}
+.parcel:before,.parcel:after,.parcel i,.parcel i:before,.parcel i:after{content:"";position:absolute}
+.parcel:before{inset:0 38%;background:linear-gradient(90deg,#ffb23f,#fff4b3,#e99828)}
+.parcel:after{inset:-12px -8px auto;height:34px;background:linear-gradient(90deg,#dc2234 39%,#ffd378 39% 61%,#dc2234 61%);box-shadow:0 5px 12px #47000055;border-radius:6px}
+.parcel i{top:-50px;left:50%}
+.parcel i:before,.parcel i:after{width:45px;height:26px;border:10px solid #ffda81;border-radius:60% 60% 60% 5%;transform:rotate(-18deg)}
+.parcel i:after{right:0;transform:scaleX(-1) rotate(-18deg)}
+.parcel span{position:absolute;top:120%;font-size:16px;white-space:nowrap;text-shadow:0 0 8px black}
+@keyframes arrive{from{opacity:0;scale:.3;transform:translateY(-100px)}to{opacity:1;scale:1}}
+@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}
+@keyframes print{0%{filter:brightness(6)}20%,60%{filter:none;opacity:1;scale:1}100%{opacity:0;scale:.17}}
+@media(max-width:540px){#magic-btn span{display:none}#magic-btn{width:36px;padding:0}#preview span{display:none}}

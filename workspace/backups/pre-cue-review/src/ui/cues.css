@@ -1,0 +1,57 @@
+#cue-toggle{position:absolute;right:calc(var(--edge) + 112px);top:5.5%;border-radius:30px}
+#cue,#gift-cue{
+  color:#f4fbff;font:13px -apple-system,"PingFang SC",sans-serif;
+  background:linear-gradient(115deg,#183858ae,#06142dc2);border:1px solid #bceaff47;
+  box-shadow:inset 0 1px 0 #ffffff1a,0 9px 34px #00041c33;backdrop-filter:blur(20px);
+  border-radius:19px;pointer-events:none
+}
+#cue{width:clamp(284px,25vw,336px);padding:14px 16px 8px;margin-top:clamp(14px,3vh,32px)}
+.cue-top,.cue-body,.cue-controls,.cue-track,#gift-cue:not([hidden]){display:flex;align-items:center}
+.cue-top,.cue-controls{justify-content:space-between}
+.cue-top{font-size:12px;letter-spacing:.12em;color:#ffe4a9}
+.cue-top span+span{font:15px Georgia;letter-spacing:.05em}
+.cue-top i{font:12px Georgia;color:#afcbe7}
+.cue-body{gap:10px;margin:5px 0}
+.cue-body b{font-size:clamp(15px,1.21vw,18px);font-weight:600}
+.cue-body small{display:block;color:#c8def3;font-size:12px;margin-top:7px}
+.cue-art{width:88px;height:72px;flex:none;stroke:#e3ffff;fill:#65dfff27;stroke-width:1.65;filter:drop-shadow(0 0 5px #4cc7e969)}
+.cue-art .arrows{fill:none;stroke:#ffe19b;stroke-width:2.6}
+.cue-controls button{width:26px;height:24px;border:none;box-shadow:none;background:none;font:23px/1 Georgia;color:#d1ebff;padding:0}
+.cue-controls button:disabled{opacity:.3;cursor:default}
+.cue-track{flex:1;gap:4px;margin:0 6px}
+.cue-track i{height:3px;background:#b3d7ff33;flex:1;border-radius:3px}
+.cue-track .done{background:#88e9ea}
+.cue-track .here{flex:2;background:#ffda8e;box-shadow:0 0 7px #ffd39188}
+#gift-cue{position:absolute;left:var(--edge);top:5%;gap:8px;padding:4px 15px 4px 8px}
+#gift-cue svg{width:58px;height:54px}
+@media (prefers-reduced-motion:no-preference){
+  .pose-wake{animation:liftCue 2s ease-in-out infinite}
+  .pose-fire{animation:fallCue 2s ease-in-out infinite}
+  .pose-rotate,.pose-swipe{animation:slideCue 2.1s ease-in-out infinite}
+  .cue-body{animation:cueIn .35s ease-out}
+}
+@keyframes liftCue{0%,100%{transform:translateY(6px)}55%,78%{transform:translateY(-5px)}}
+@keyframes fallCue{0%,100%{transform:translateY(-8px)}40%,74%{transform:translateY(3px)}}
+@keyframes slideCue{0%,100%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+@keyframes cueIn{from{opacity:0;transform:translateY(5px)}}
+@media(max-height:760px) and (min-aspect-ratio:1/1){
+  .hud:has(#cue:not([hidden])) .hints{display:none}
+  #cue{margin-top:14px;padding:10px 13px 5px}
+  .cue-art{width:79px;height:62px}
+  .hud:has(#cue:not([hidden])) .cam-wrap{width:min(173px,23vh)}
+}
+@media(max-aspect-ratio:1/1),(max-width:760px),(max-height:640px){
+  #cue-toggle{right:calc(var(--edge) + 94px);top:3%;padding:0 10px}
+  #cue{width:275px;padding:9px 12px 5px;margin-top:10px}
+  .cue-art{width:65px;height:54px}
+  .cue-body{margin:0;gap:9px}
+  .cue-body small{margin-top:3px;font-size:11px}
+  .hud:has(#cue:not([hidden])) :is(.countdown,#wish,.hints){display:none}
+  #gift-cue{top:auto;bottom:2%;left:50%;translate:-50% 0;white-space:nowrap}
+  #gift-cue svg{width:45px;height:40px}
+  #magic-stage:has(#gift-cue:not([hidden])) .caption{display:none}
+}
+@media(max-width:520px){
+  #cue-toggle{font-size:11px;gap:4px;right:110px;height:36px}
+  .hud:has(#cue:not([hidden])) .brand{visibility:hidden}
+}

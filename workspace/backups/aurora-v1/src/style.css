@@ -1,0 +1,95 @@
+:root {
+  color-scheme: dark;
+  --edge: clamp(22px, 3.5vw, 66px);
+  --glass: linear-gradient(135deg, #24416d66, #06142eaa);
+  --line: 1px solid #c5e3ff38;
+  font: 14px -apple-system, "PingFang SC", sans-serif;
+  color: #f3f8ff;
+  background: #050b20;
+}
+* { box-sizing: border-box }
+html, body, #app, #canvas-root, #ui-root, .hud {
+  position: absolute; inset: 0; margin: 0; overflow: hidden;
+}
+canvas {display:block}
+#canvas-root {touch-action:none}
+#ui-root {pointer-events:none; text-shadow:0 2px 10px #0008}
+button, dialog {pointer-events:auto; color:inherit; font:inherit}
+button {
+  border:var(--line); background:var(--glass); backdrop-filter:blur(14px);
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  cursor:pointer; border-radius:14px; padding:0 15px; height:40px;
+  font-size:12px; transition:background .2s, border-color .2s, transform .2s;
+}
+button:hover {border-color:#b9eaffaa; transform:translateY(-2px)}
+button:active {transform:scale(.96)}
+button.active, button.on, button[aria-pressed=true] {
+  background:linear-gradient(140deg,#255377cc,#0a2544d9);
+  border-color:#76e6ff99; color:#aff5ff; box-shadow:inset 0 0 16px #79f0ff15,0 0 24px #3388ff1f;
+}
+svg {width:18px;height:18px; fill:none; stroke:currentColor; stroke-linecap:round;stroke-linejoin:round; stroke-width:1.55}
+header,#bgm-btn {position:absolute; top:5.5%; font-family:Georgia,serif}
+header {left:var(--edge)}
+.brand {display:flex;align-items:center;font-size:21px;letter-spacing:-.5px}
+.brand i {margin-left:5px}
+.brand svg {width:36px;height:36px;padding:6px;border-radius:50%;border:var(--line);margin-right:11px;color:#c4ebff}
+h1 {margin:22px 0 20px;font-size:clamp(36px,4.2vw,84px);font-weight:400;letter-spacing:-.055em;line-height:1.04}
+h1 i {color:#fff1d4}
+.countdown {
+  display:inline-flex; padding:10px 6px; border-radius:14px;
+  background:var(--glass); border:var(--line); backdrop-filter:blur(10px);
+}
+.countdown span {display:grid;gap:4px; text-align:center; font:10px sans-serif;color:#b3cfeb;min-width:50px}
+.countdown span+span {border-left:var(--line)}
+.countdown b {font:24px/1 Georgia,serif;color:white; font-variant-numeric:tabular-nums}
+#wish {padding:0;margin-top:13px;background:none;backdrop-filter:none;border:0;font:500 16px/1.6 sans-serif;letter-spacing:.06em;text-shadow:0 2px 6px #000;max-width:32vw;height:auto;text-align:left}
+#wish svg {opacity:.65;flex:none;width:14px}
+#bgm-btn,.tools,#modes {position:absolute;right:var(--edge)}
+#bgm-btn {border-radius:30px; font:12px sans-serif}
+#modes {top:50%;transform:translateY(-50%);display:grid;gap:10px}
+#modes button {flex-direction:column;width:68px;height:70px;padding:0;gap:6px}
+#modes svg {width:23px;height:23px}
+.bottom-left,.tools,#thumbs {position:absolute;bottom:4.5%}
+.bottom-left {left:var(--edge)}
+.tools,.hints,#thumbs:not([hidden]) {display:flex;align-items:center;gap:10px}
+.hints {font-size:12px;color:#d2e1f7; height:40px}
+#tips {width:40px;border-radius:50%;font:18px Georgia}
+.cam-wrap {width:clamp(175px,16vw,240px); border:var(--line);background:#07142ad9;overflow:hidden;border-radius:15px;margin-bottom:6px}
+.cam-wrap.offline {display:none}
+.cam-view {position:relative;aspect-ratio:4/3}
+.cam-view > * {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#gesture-label {text-align:center;font-size:12px;padding:8px;color:#b4f5ff}
+#thumbs {left:50%;transform:translateX(-50%);max-width:46vw;overflow:auto;padding:6px}
+#thumbs button {flex:none;width:44px;height:44px;padding:0;border-radius:9px;background-size:cover;background-position:center}
+#thumbs button.active {outline:2px solid #ffe0a1}
+dialog {border:var(--line);border-radius:22px;background:#09172eeb;backdrop-filter:blur(22px);padding:26px;line-height:1.9}
+dialog::backdrop {background:#01081788}
+dialog h2 {margin:0;font-size:19px}
+dialog p {color:#c5d7ef}
+@media (max-aspect-ratio:1/1), (max-width:760px) {
+  :root {--edge:16px}
+  header,#bgm-btn {top:3%}
+  .brand {font-size:16px}
+  .brand svg {width:28px;height:28px;padding:4px}
+  h1 {font-size:clamp(28px,8vw,43px);margin:12px 0}
+  .countdown {padding:6px 2px;border-radius:10px}
+  .countdown b {font-size:18px}
+  .countdown span {min-width:38px;gap:2px}
+  #wish {font-size:13px;margin-top:8px;max-width:64vw}
+  #modes {gap:6px;right:9px;top:45%}
+  #modes button {width:48px;height:53px;font-size:10px;gap:3px;border-radius:12px}
+  #modes svg {width:18px;height:18px}
+  .hints {display:none}
+  .bottom-left,.tools {bottom:2.5%}
+  .cam-wrap {width:130px;margin:0}
+  #gesture-label {font-size:10px;padding:5px 2px}
+  #thumbs {right:10px;left:auto;transform:none;bottom:calc(2.5% + 49px);max-width:calc(100% - 165px)}
+  button {padding:0 11px}
+}
+@media (max-height:560px) {
+  .brand,#wish,.hints {display:none}
+  h1 {margin:0 0 10px;font-size:28px}
+  .cam-wrap {width:135px}
+  #modes button {height:50px;width:50px;font-size:10px;gap:3px}
+  #modes {top:50%}
+}
