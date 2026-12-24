@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>掌心圣诞树 · Palm Noël</title></head>
+<body>
+<video muted autoplay playsinline></video>
+<div id="tree"></div><canvas id="dust"></canvas>
+<main>
+<div class="brand">✧　P A L M　 N O Ë L</div>
+<h1>掌心圣诞树</h1>
+<p>对着镜头张开手，让星光落在掌心。</p>
+<button id="start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10l7-4v12l-7-4"/></svg>开启前置摄像头</button>
+<small id="notice" role="status">只在本机实时处理，不录制、不上传</small>
+<div class="samples" aria-label="预览特效"><button data-preview="summon" aria-pressed="true">召唤</button><button data-preview="spell">画 S</button><button data-preview="dust">星尘</button><button data-preview="aurora">冰晶</button><button data-preview="heart">星河</button></div>
+</main>
+<nav hidden><button id="hide">隐藏提示 · H</button><button id="stop">关闭摄像头</button></nav>
+<output hidden></output>
+<script type="module" src="./src/app.ts"></script></body></html>

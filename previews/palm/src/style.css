@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;color:#fff3d8;font:16px "PingFang SC",sans-serif;background:radial-gradient(ellipse at 70% 48%,#214741 0,#0a2424 34%,#041114 78%);height:100dvh}
+video,#dust,#tree{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+video{transform:scaleX(-1);object-fit:cover}
+#tree canvas{position:absolute;transform-origin:50% 85%}
+main{position:absolute;left:11%;top:50%;transform:translateY(-50%)}
+.brand{font:14px Georgia;color:#e5c080;letter-spacing:.15em}
+h1{font:500 clamp(38px,5.3vw,98px) "Songti SC",serif;letter-spacing:.04em;margin:22px 0 8px}
+p{color:#d0ded8;font-size:clamp(14px,1.3vw,20px);margin:0 0 38px}
+button,output{font:inherit;border:1px solid #ffefc233;border-radius:99px;padding:11px 18px;background:#071b1dbb;color:white;backdrop-filter:blur(16px);cursor:pointer}
+button:hover{filter:brightness(1.17)}
+#start{display:flex;align-items:center;gap:12px;padding:15px 28px;background:linear-gradient(115deg,#fff1c9,#efc489);color:#2b2516;font-weight:600;box-shadow:0 6px 36px #ffcd691c}
+small{display:block;color:#b4c9c6;margin-top:16px;max-width:310px;line-height:1.65}
+nav{position:absolute;right:20px;top:20px;font-size:13px}
+output{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap;cursor:default;color:#fff1d1}
+@media(max-aspect-ratio: 11/10){main{left:0;top:69%;width:100%;text-align:center}#start,small{margin-inline:auto}p{margin-bottom:20px}h1{margin-top:12px}}
+#tree canvas[hidden]{display:none!important}
+#dust{mix-blend-mode:screen}
+output{white-space:normal;width:max-content;max-width:94vw;text-align:center;line-height:1.6;padding:9px 18px;font-size:13px;background:#071b1ddb}
+video{transition:filter .48s}
+body[data-effect=tree] video,body[data-effect=dust] video{filter:brightness(.87) saturate(.9)}
+body[data-effect=aurora] video,body[data-effect=heart] video{filter:brightness(.74) saturate(.83)}
+.samples{display:inline-flex;margin-top:23px;padding:4px;border:1px solid #dfeddf30;border-radius:40px;background:#00121170}
+.samples button{font-size:13px;padding:8px 15px;color:#bbd2cb;letter-spacing:.05em;background:transparent;border:0}
+.samples button[aria-pressed=true]{color:#ffe6ae;background:#ffdc8524}
+.samples button:hover{color:white}
+button:focus-visible{outline:2px solid #ffe3a3;outline-offset:3px}
+@media(max-aspect-ratio:11/10){main{top:72%}.samples{margin-top:14px}}
+@media(max-height:625px){main{font-size:14px}h1{font-size:32px;margin:8px 0}p{margin-bottom:10px}small,.samples{margin-top:8px}#start{padding:10px 18px}}
+body[data-effect=spell] video,body[data-effect=drawing] video{filter:brightness(.78)} @media(max-width:400px){.samples button{padding:8px 10px}}
