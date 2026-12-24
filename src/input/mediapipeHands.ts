@@ -18,8 +18,7 @@ export type HandsController = {
   ready: boolean
 }
 
-const MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
+const MODEL_URL = '/hand.task'
 const WASM_URL = '/mediapipe/wasm'
 
 export function createHandsController(video: HTMLVideoElement): HandsController {

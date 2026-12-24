@@ -69,7 +69,7 @@ start.onclick=async()=>{
     await video.play()
     const files=await FilesetResolver.forVisionTasks('./wasm')
     const load=(delegate:'GPU'|'CPU')=>HandLandmarker.createFromOptions(files,{
-      baseOptions:{modelAssetPath:'./hand.task',delegate},runningMode:'VIDEO',numHands:2,
+      baseOptions:{modelAssetPath:new URL('hand.task',document.baseURI).href,delegate},runningMode:'VIDEO',numHands:2,
       minHandDetectionConfidence:.48,minHandPresenceConfidence:.46,minTrackingConfidence:.45
     })
     const model=await load('GPU').catch(()=>load('CPU'))
