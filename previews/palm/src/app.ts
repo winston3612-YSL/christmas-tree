@@ -47,8 +47,11 @@ function stop(){
 }
 function fail(e:unknown){
   stop()
-  notice.textContent=e instanceof DOMException && e.name==='NotAllowedError'?'请在浏览器和系统设置中允许摄像头，再重新开启。':'启动失败，请检查摄像头占用和浏览器 WebGL 支持，再试一次。'
-  console.warn(e)
+  const detail=e instanceof Error?e.message:String(e)
+  notice.textContent=e instanceof DOMException && e.name==='NotAllowedError'
+    ?'摄像头权限被拒绝，请在浏览器和系统设置中允许访问后重试。'
+    :`启动失败：${detail.slice(0,110)}`
+  console.error('Palm Noel camera startup failed:',e)
 }
 start.onclick=async()=>{
   const id=++attempt

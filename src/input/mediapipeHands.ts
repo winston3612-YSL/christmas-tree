@@ -27,7 +27,6 @@ export function createHandsController(video: HTMLVideoElement): HandsController 
   let ready = false
   let stream: MediaStream | null = null
   let lastVideoTime = -1
-  let lastFresh = -Infinity
   let frames: HandFrame[] = []
 
   const start = async () => {
@@ -40,17 +39,21 @@ export function createHandsController(video: HTMLVideoElement): HandsController 
       await video.play()
 
       const vision = await FilesetResolver.forVisionTasks(WASM_URL)
-      landmarker = await HandLandmarker.createFromOptions(vision, {
-        baseOptions: {
-          modelAssetPath: MODEL_URL,
-          delegate: 'GPU',
-        },
-        runningMode: 'VIDEO',
-        numHands: 2,
-        minHandDetectionConfidence: 0.48,
-        minHandPresenceConfidence: 0.48,
-        minTrackingConfidence: 0.45,
-      })
+      const createLandmarker = (delegate: 'GPU' | 'CPU') =>
+        HandLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: MODEL_URL, delegate },
+          runningMode: 'VIDEO',
+          numHands: 2,
+          minHandDetectionConfidence: 0.48,
+          minHandPresenceConfidence: 0.48,
+          minTrackingConfidence: 0.45,
+        })
+      try {
+        landmarker = await createLandmarker('GPU')
+      } catch (gpuError) {
+        console.info('GPU hand tracking unavailable, retrying on CPU:', gpuError)
+        landmarker = await createLandmarker('CPU')
+      }
       ready = true
       return true
     } catch (err) {
@@ -67,15 +70,17 @@ export function createHandsController(video: HTMLVideoElement): HandsController 
     landmarker = null
     stream?.getTracks().forEach((t) => t.stop())
     stream = null
+    video.srcObject = null
+    frames = []
+    lastVideoTime = -1
   }
 
   const detect = (): HandFrame[] => {
     if (!ready || !landmarker || video.readyState < 2) return []
     const now = performance.now()
     if (video.currentTime === lastVideoTime) {
-      return now-lastFresh<150 ? frames : []
+      return frames
     }
-    lastFresh=now
     lastVideoTime = video.currentTime
     frames = mapResult(landmarker.detectForVideo(video, now), video.videoWidth / video.videoHeight)
     return frames
