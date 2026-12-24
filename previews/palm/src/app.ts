@@ -3,7 +3,7 @@ import './style.css'
 import * as T from 'three'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
 import {FilesetResolver,HandLandmarker} from '@mediapipe/tasks-vision'
-import {createChristmasTree} from '../../aurora/src/scene/christmasTree'
+import {createChristmasTree} from './scene/christmasTree'
 import {measure,tracker} from './track'
 import {particles} from './fx'
 
