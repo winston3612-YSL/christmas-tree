@@ -1,5 +1,5 @@
-import type {HandFrame} from '../../src/input/mediapipeHands'
-import {classify} from '../../src/input/gestureMapper'
+import type {HandFrame} from './input/mediapipeHands'
+import {classify} from './input/gestureMapper'
 
 export function measure(h:HandFrame,w:number,height:number){
   const a=h.landmarks, p=a[9], wrist=a[0]
