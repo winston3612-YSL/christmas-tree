@@ -18,8 +18,8 @@ export type HandsController = {
   ready: boolean
 }
 
-const MODEL_URL = '/hand.task'
-const WASM_URL = '/mediapipe/wasm'
+const MODEL_URL = `${import.meta.env.BASE_URL}hand.task`
+const WASM_URL = `${import.meta.env.BASE_URL}mediapipe/wasm`
 
 export function createHandsController(video: HTMLVideoElement): HandsController {
   let landmarker: HandLandmarker | null = null
