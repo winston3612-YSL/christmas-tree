@@ -3,7 +3,7 @@ import './style.css'
 import * as T from 'three'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
 import {FilesetResolver,HandLandmarker} from '@mediapipe/tasks-vision'
-import {createChristmasTree} from '../../src/scene/christmasTree'
+import {createChristmasTree} from '../../aurora/src/scene/christmasTree'
 import {measure,tracker} from './track'
 import {particles} from './fx'
 
@@ -64,10 +64,9 @@ start.onclick=async()=>{
     hint.value='正在加载本地手势模型…'
     video.srcObject=input
     await video.play()
-    const wasmBase=import.meta.env.BASE_URL==='/'?'/mediapipe/wasm':new URL('../mediapipe/wasm',location.href).href
-    const files=await FilesetResolver.forVisionTasks(wasmBase)
+    const files=await FilesetResolver.forVisionTasks('./wasm')
     const load=(delegate:'GPU'|'CPU')=>HandLandmarker.createFromOptions(files,{
-      baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate},runningMode:'VIDEO',numHands:2,
+      baseOptions:{modelAssetPath:'./hand.task',delegate},runningMode:'VIDEO',numHands:2,
       minHandDetectionConfidence:.48,minHandPresenceConfidence:.46,minTrackingConfidence:.45
     })
     const model=await load('GPU').catch(()=>load('CPU'))

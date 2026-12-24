@@ -1,4 +1,4 @@
-import {garlandPoint} from '../../src/scene/garland'
+import {garlandPoint} from './scene/garland'
 
 // Project the same catenary as the beads through the tree's perspective camera.
 const bulbs=Array.from({length:156},(_,i)=>garlandPoint(1-(1-i/156)**.72,0))
