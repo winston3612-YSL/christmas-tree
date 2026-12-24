@@ -1,0 +1,48 @@
+#magic-btn{color:#ffe3a8;border-radius:24px;gap:5px;font-size:19px}
+#magic-btn span{font-size:12px}
+dialog.spells{width:min(380px,94vw);padding:24px;text-align:center}
+.spells p{font-size:12px;margin:9px 0 16px}
+.spells>div{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spells [data-spell]{flex-direction:column;height:106px;gap:3px;padding:6px;font-size:15px;letter-spacing:.08em}
+.spells b{font:27px Georgia;color:#ffde9a}
+.spells small{font-size:11px;color:#c3dcff;letter-spacing:0}
+.spells .back{margin:auto}
+.casting .hud{visibility:hidden}
+#magic-stage{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:auto;text-align:center}
+#magic-stage [hidden]{display:none}
+.lights{position:absolute;inset:0;width:100%;height:100%}
+.dismiss{position:absolute;right:18px;top:18px;z-index:3;border-radius:50%;width:40px;font-size:23px}
+.caption{position:absolute;bottom:7%;left:0;width:100%;font:clamp(16px,2.7vh,26px) Georgia,"Songti SC",serif;letter-spacing:.16em;color:#fff5ce;text-shadow:0 0 10px #000,0 0 24px #ffae51}
+.blessing,.moment{position:absolute;top:50%;left:50%;translate:-50% -50%;animation:arrive .6s both}
+.blessing{display:grid;grid-template-columns:1fr 1.45fr;gap:12px}
+.blessing canvas{grid-column:1/-1;width:min(82vw,55vh,410px);box-shadow:0 0 55px #ffda8155;border-radius:8px}
+.blessing a{display:grid;place-items:center;border-radius:14px;background:#ffe2aa;color:#332215;text-decoration:none;font-size:13px}
+.moment{padding:12px 12px 0;background:#fffaed;box-shadow:0 14px 60px #0007;rotate:-4deg}
+.moment canvas{width:min(74vw,54vh,480px)}
+.moment strong{position:absolute;left:50%;top:45%;translate:-50% -50%;font:90px Georgia;text-shadow:0 3px 18px #000}
+.moment em{display:block;color:#6d3a28;font:italic 22px/2.5 Georgia}
+.moment.printed{animation:print 1.55s both}
+@keyframes arrive{from{opacity:0;scale:.3;transform:translateY(-100px)}to{opacity:1;scale:1}}
+@keyframes print{0%{filter:brightness(6)}20%,60%{filter:none;opacity:1;scale:1}100%{opacity:0;scale:.17}}
+@media(max-width:540px){#magic-btn span{display:none}#magic-btn{width:36px;padding:0}#preview span{display:none}}
+@font-face{font-family:NoelScript;src:url('/fonts/GreatVibes.ttf')}
+.spells [data-spell]{letter-spacing:.02em}
+.spells small{font-size:clamp(9px,2.65vw,11px)}
+#magic-stage[data-spell=snap],#magic-stage[data-spell=santa]{backdrop-filter:blur(6px)}
+[data-spell=heart] .caption,[data-spell=meteor] .caption{font-size:clamp(14px,2.6vh,24px);letter-spacing:.18em}
+[data-spell=fire] .caption{font:clamp(27px,6vh,64px) NoelScript,"Songti SC",serif;letter-spacing:.06em}
+.moment{top:47%;padding:clamp(10px,1.9vh,20px);background:linear-gradient(130deg,#fffdf7,#f7edda 72%,#fffcf4);box-shadow:0 35px 75px #000b,inset 0 0 6px #b8a78e;rotate:-2deg}
+.moment:before{content:"";position:absolute;top:-2%;left:35%;width:30%;height:6%;rotate:6deg;background:repeating-linear-gradient(45deg,#d9b471a6 0 5px,#fff6cbad 6px 10px)}
+.moment canvas{width:min(76vw,55vh,520px)}
+.moment strong{display:grid;place-items:center;width:11vh;height:11vh;color:#fff7dd;border:1px solid #fffad7cc;border-radius:50%;background:#0c193b55;font:italic 7vh Georgia;top:41%;box-shadow:0 0 0 5px #ffffff30,0 0 22px #fff4}
+.moment strong:empty{display:none}
+.moment em{font:clamp(26px,5.4vh,46px)/1.2 NoelScript,cursive;color:#24354b;margin-top:1.6vh}
+.moment small{font:clamp(8px,1.25vh,12px) Georgia;color:#8b6742;letter-spacing:.13em}
+.moment.printed{animation:develop 2.85s both}
+@keyframes develop{0%{filter:brightness(6)}18%,68%{filter:none;opacity:1;scale:1;rotate:3deg}100%{opacity:0;scale:.16;translate:calc(-50% + 10vw) -30%}}
+@media(max-width:600px){.caption{font-size:14px;letter-spacing:.06em}.spells [data-spell]{padding:0 2px}}
+.rain{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
+.caption{pointer-events:none}
+.spells [data-spell]{height:clamp(68px,12vh,100px)}
+.spells [data-spell="wake"]{grid-column:1/-1;flex-direction:row;height:52px;gap:12px}
+.spells output{color:#ffdf9f}
