@@ -21,7 +21,7 @@ jobs:
           cache: npm
       - run: npm install
       - run: npm run build
-      - run: npx vite build previews/palm --config previews/palm/vite.config.ts --base /christmas-tree/palm/ --outDir dist/palm
+      - run: npx vite build previews/palm --config previews/palm/vite.config.ts --base /christmas-tree/palm/ --outDir ../../dist/palm
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
