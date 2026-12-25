@@ -202,10 +202,15 @@ export function createPhotoGallery(spin:()=>number=()=>0): PhotoGallery {
     }
   }
 
-  let lastSpin=spin()
+  let lastSpin=spin(),previous:SceneMode='TREE',reveal=2
   const up=new THREE.Vector3(0,1,0)
   const rotated=new THREE.Vector3()
   const update = (dt: number, mode: SceneMode, focusIndex: number, camera: THREE.Camera) => {
+    if(mode!==previous){
+      reveal=mode==='SCATTER' && previous==='TREE'?0:2
+      previous=mode
+    }
+    reveal+=dt
     const delta=spin()-lastSpin
     lastSpin=spin()
     for (let i = 0; i < items.length; i++) {
@@ -220,9 +225,23 @@ export function createPhotoGallery(spin:()=>number=()=>0): PhotoGallery {
         targetScale=i===items.length-1 ? .82 : .61
         opacity=1
       } else if (mode === 'SCATTER') {
-        target = item.scatterPos
-        targetScale = 0.95
-        opacity = 0.95
+        // Show a centered carousel. The newest camera print starts in the
+        // hero slot, then each photo glides into that large, readable position.
+        const order=items.length-1-i
+        const center=Math.floor(reveal/2.8)%items.length
+        let offset=order-center
+        if(offset>items.length/2)offset-=items.length
+        if(offset< -items.length/2)offset+=items.length
+        const distance=Math.abs(offset)
+        const spacing=innerWidth<innerHeight?1.55:2.45
+        const localX=offset*spacing
+        target.set(localX,Math.sin(reveal*1.4+order*.55)*.10,-7.8)
+        target.applyQuaternion(camera.quaternion).add(camera.position)
+        const start=.18+Math.min(distance,2)*.16
+        const k=THREE.MathUtils.smoothstep(reveal,start,start+.34)
+        targetScale=distance===0?2.05:distance===1?.96:distance===2?.58:0
+        targetScale*=k
+        opacity=(distance===0?1:distance===1?.78:.42)*k
       } else if (mode === 'FOCUS') {
         if (i === focusIndex) {
           focusTargets[i].set(0, 2.6, 0.5)
@@ -244,6 +263,15 @@ export function createPhotoGallery(spin:()=>number=()=>0): PhotoGallery {
       item.mesh.position.copy(current[i])
       item.mesh.scale.setScalar(scales[i])
       item.mesh.quaternion.copy(camera.quaternion)
+      if(mode==='SCATTER'){
+        const order=items.length-1-i
+        const center=Math.floor(reveal/2.8)%items.length
+        let offset=order-center
+        if(offset>items.length/2)offset-=items.length
+        if(offset< -items.length/2)offset+=items.length
+        item.mesh.rotateZ(offset===0?Math.sin(reveal*1.8)*.018:offset*.075)
+        item.mesh.rotateY(Math.sin(reveal*1.1+order*.6)*.055)
+      }
       if(mode==='TREE' && i>=count){
         const a=Math.atan2(current[i].x,current[i].z)
         item.mesh.rotation.set(-.22,a,0,'YXZ')

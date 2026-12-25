@@ -9,9 +9,9 @@ import './magic.css'
 const spells:Record<Spell,[string,string,string,number]>={
   wake:['↑','点亮星树','双手并指向上托',2.4],
   fire:['✺','烟花盛典','双拳分开 · 保持或下挥',11.35],
-  meteor:['☄','流星许愿','双手分开 · 各自捏合',7.65],
+  meteor:['☄','流星许愿','握拳伸出食指 · 指尖画圆',7.65],
   heart:['♡','爱意星河','双手比心',8],
-  santa:['❄','圣诞奇遇','双手同时比 V',Infinity],
+  santa:['❄','圣诞奇遇','双手同时比 V · 再抓取礼盒',Infinity],
   wish:['✧','圣诞祈愿','双手十指交扣',Infinity],
   snap:['✌','定格此刻','单手比 V 保持 0.8 秒',5.9]
 }

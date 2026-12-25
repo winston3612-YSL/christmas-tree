@@ -80,9 +80,16 @@ function santa(){
 function makeBox(color:number){
   const root=new T.Group(),lid=new T.Group()
   root.add(lid)
-  block(root,color,0,-.075,0,1,.84,1)
-  block(root,gold,0,-.071,0,.145,.85,1.01)
-  block(root,gold,0,-.071,0,1.01,.85,.145)
+  // Four low walls leave a visible hollow interior when the lid lifts.
+  block(root,color,0,-.435,0,1,.13,1)
+  block(root,color,-.435,-.08,0,.13,.64,1)
+  block(root,color,.435,-.08,0,.13,.64,1)
+  block(root,color,0,-.08,-.435,.76,.64,.13)
+  block(root,color,0,-.265,.435,.76,.27,.13)
+  block(root,gold,0,-.08,-.435,.13,.65,.145)
+  block(root,gold,-.435,-.08,0,.145,.65,.13)
+  block(root,gold,.435,-.08,0,.145,.65,.13)
+  block(root,gold,0,-.265,.435,.13,.27,.145)
   block(lid,color,0,.37,0,1.064,.22,1.064)
   block(lid,gold,0,.37,0,.145,.23,1.076)
   block(lid,gold,0,.37,0,1.076,.23,.145)
@@ -92,7 +99,16 @@ function makeBox(color:number){
     ball(root,white,i*.218,-.246,.502,.022)
   }
   ball(lid,gold,0,.56,0,.104)
-  return {root,lid,prize:0}
+  const art=document.createElement('canvas');art.width=256;art.height=320
+  const ctx=art.getContext('2d')!
+  const wash=ctx.createLinearGradient(0,0,256,320);wash.addColorStop(0,'#fff5d7');wash.addColorStop(1,'#bca7ef')
+  ctx.fillStyle=wash;ctx.fillRect(0,0,256,320);ctx.strokeStyle='#fff9e5';ctx.lineWidth=7;ctx.strokeRect(10,10,236,300)
+  ctx.textAlign='center';ctx.fillStyle='#684a91';ctx.font='42px Georgia';ctx.fillText('✦',128,93)
+  ctx.font='bold 23px Georgia';ctx.fillText('一份祝福',128,160);ctx.font='17px Georgia';ctx.fillText('正在飞向你',128,198)
+  const texture=new T.CanvasTexture(art);texture.colorSpace=T.SRGBColorSpace
+  const card=new T.Mesh(new T.PlaneGeometry(.55,.69),new T.MeshBasicMaterial({map:texture,side:T.DoubleSide,transparent:true}))
+  card.position.set(0,-.2,.52);card.visible=false;root.add(card)
+  return {root,lid,card,prize:0}
 }
 
 export function workshop(canvas:HTMLCanvasElement,caption:HTMLElement,open:(index:number)=>void){
@@ -156,6 +172,10 @@ export function workshop(canvas:HTMLCanvasElement,caption:HTMLElement,open:(inde
       b.lid.position.y=0
       b.lid.rotation.z=0
       b.root.position.y=12
+      b.card.visible=false
+      b.card.position.set(0,-.2,.52)
+      b.card.rotation.set(0,0,0)
+      b.card.scale.setScalar(1)
     })
   }
   function update(t:number,hands:HandFrame[],dt:number){
@@ -196,12 +216,21 @@ export function workshop(canvas:HTMLCanvasElement,caption:HTMLElement,open:(inde
         root.rotation.set(.23+.09*Math.cos(i+t),.57*Math.sin(t+i)+3*(1-p),.1*Math.sin(i+t))
         root.scale.setScalar(size)
       }else{
-        const age=opening<0?0:t-opening
+      const age=opening<0?0:t-opening
         root.position.lerp(new T.Vector3(0,-1.1,3),1-Math.exp(-8*dt))
         root.rotation.set(.24,.34*Math.sin(t*2),0)
         root.scale.setScalar(T.MathUtils.damp(root.scale.x,Math.min(2.18,W*.42),8,dt))
         lid.position.y=age*age*7
         lid.rotation.z=-age*1.85
+      const card=boxes[i].card
+      card.visible=opening>=0
+      if(opening>=0){
+        const lift=T.MathUtils.smoothstep(age,.08,1.12)
+        card.position.set(.13*Math.sin(age*5),-.2+lift*2.0,.53+lift*.3)
+        card.rotation.set(-.08,Math.sin(age*3)*.18,Math.sin(age*4)*.2)
+        const scale=.72+lift*.55
+        card.scale.setScalar(scale)
+      }
       }
     })
     const closing=pose?.pose==='pinch' || pose?.pose==='fist'
@@ -229,7 +258,7 @@ export function workshop(canvas:HTMLCanvasElement,caption:HTMLElement,open:(inde
     }
     glow.position.set(0,0,4.4)
     glow.intensity=opening<0?0:Math.min(90,(t-opening)*90)
-    if(opening>=0 && t-opening>.85){open(boxes[selected].prize);return}
+    if(opening>=0 && t-opening>1.42){open(boxes[selected].prize);return}
     renderer.render(world,camera)
   }
   return {reset,update,get phase(){return opening>=0||lastTime<1.6?'':selected<0?'grab':'open'}}
